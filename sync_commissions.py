@@ -54,6 +54,8 @@ def refresh_qbo_token() -> str:
         data={"grant_type": "refresh_token", "refresh_token": refresh_token},
         timeout=30,
     )
+    if not resp.ok:
+        print(f"QBO token refresh failed [{resp.status_code}]: {resp.text}")
     resp.raise_for_status()
     tokens = resp.json()
 
